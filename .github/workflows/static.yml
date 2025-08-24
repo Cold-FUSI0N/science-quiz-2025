@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Revision Quiz - Matter & Chemical Changes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        .container {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            background: white;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .header-controls {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .control-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            flex-shrink: 0;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 15px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: white;
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .tab-button:hover {
+            background: #e9ecef;
+        }
+        
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+        }
+        
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            flex-shrink: 0;
+        }
+        
+        .question-number {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+        
+        .answer-options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .answer-option {
+            padding: 10px 12px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .answer-option:hover {
+            border-color: #3498db;
+            background: #f1f8ff;
+        }
+        
+        .answer-option.selected {
+            border-color: #3498db;
+            background: #e3f2fd;
+        }
+        
+        .answer-option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .answer-option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .explanation {
+            margin-top: 12px;
+            padding: 12px;
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .explanation h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .check-answer-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 12px;
+            transition: background 0.3s ease;
+        }
+        
+        .check-answer-btn:hover {
+            background: #218838;
+        }
+        
+        .check-answer-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .next-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-left: 8px;
+            display: none;
+        }
+        
+        .next-btn:hover {
+            background: #2980b9;
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            flex-shrink: 0;
+        }
+        
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-left: 8px;
+        }
+        
+        .reset-btn:hover {
+            background: #5a6268;
+        }
+        
+        /* Dark Mode Styles */
+        .dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .container {
+            background: #1e1e2e;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .header {
+            background: linear-gradient(135deg, #0f1419 0%, #1a365d 100%);
+        }
+        
+        .dark-mode .nav-tabs {
+            background: #2d3748;
+            border-bottom-color: #4a5568;
+        }
+        
+        .dark-mode .tab-button {
+            background: #2d3748;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .tab-button.active {
+            background: #1e1e2e;
+            color: #63b3ed;
+            border-bottom-color: #63b3ed;
+        }
+        
+        .dark-mode .tab-button:hover {
+            background: #4a5568;
+        }
+        
+        .dark-mode .question-card {
+            background: #2d3748;
+            border-left-color: #63b3ed;
+        }
+        
+        .dark-mode .question-text {
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .answer-option {
+            background: #1a202c;
+            border-color: #4a5568;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .answer-option:hover {
+            border-color: #63b3ed;
+            background: #2d3748;
+        }
+        
+        .dark-mode .answer-option.selected {
+            border-color: #63b3ed;
+            background: #1e3a8a;
+        }
+        
+        .dark-mode .answer-option.correct {
+            border-color: #68d391;
+            background: #22543d;
+            color: #c6f6d5;
+        }
+        
+        .dark-mode .answer-option.incorrect {
+            border-color: #fc8181;
+            background: #742a2a;
+            color: #fed7d7;
+        }
+        
+        .dark-mode .explanation {
+            background: #1e3a8a;
+            border-left-color: #63b3ed;
+            color: #bfdbfe;
+        }
+        
+        .dark-mode .score-display {
+            color: #e0e0e0;
+        }
+        
+        .dark-mode .progress-bar {
+            background: #4a5568;
+        }
+        
+        .dark-mode .question-number {
+            background: #63b3ed;
+            color: #1a202c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-controls">
+                <button class="control-btn" onclick="toggleFullscreen()" id="fullscreen-btn">
+                    <span id="fullscreen-icon">⛶</span> Fullscreen
+                </button>
+                <button class="control-btn" onclick="toggleDarkMode()" id="darkmode-btn">
+                    <span id="darkmode-icon">🌙</span> Dark Mode
+                </button>
+            </div>
+            <h1>Science Revision Quiz</h1>
+            <p>Units 8.3 Matter & 8.4 New from Old</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="switchTab('matter')">8.3 Matter</button>
+            <button class="tab-button" onclick="switchTab('chemical')">8.4 Chemical Changes</button>
+        </div>
+        
+        <div id="matter" class="tab-content active">
+            <div class="score-display">
+                Score: <span id="matter-score">0</span>/25
+                <button class="reset-btn" onclick="resetQuiz('matter')">Reset Quiz</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="matter-progress"></div>
+            </div>
+            <div id="matter-questions"></div>
+        </div>
+        
+        <div id="chemical" class="tab-content">
+            <div class="score-display">
+                Score: <span id="chemical-score">0</span>/29
+                <button class="reset-btn" onclick="resetQuiz('chemical')">Reset Quiz</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="chemical-progress"></div>
+            </div>
+            <div id="chemical-questions"></div>
+        </div>
+    </div>
+
+    <script>
+        const matterQuestions = [
+            {
+                question: "What is matter?",
+                options: [
+                    "Anything that has mass and takes up space",
+                    "Only solid objects",
+                    "Any liquid substance",
+                    "Energy in motion"
+                ],
+                correct: 0,
+                explanation: "Matter is defined as anything that has mass and takes up space (volume). This includes solids, liquids, and gases."
+            },
+            {
+                question: "What are properties in science?",
+                options: [
+                    "Only the color of substances",
+                    "Characteristics that can be used to describe and identify substances",
+                    "The size of objects",
+                    "How expensive something is"
+                ],
+                correct: 1,
+                explanation: "Properties are characteristics that can be used to describe and identify substances, such as electrical conductivity, thermal conductivity, malleability, and solubility."
+            },
+            {
+                question: "Why do we use international conventions for element symbols?",
+                options: [
+                    "To make chemistry harder",
+                    "So scientists worldwide can communicate clearly using the same symbols",
+                    "Because English is the only language",
+                    "To save money on textbooks"
+                ],
+                correct: 1,
+                explanation: "International conventions for element symbols ensure scientists worldwide can communicate clearly using the same symbols, regardless of their native language."
+            },
+            {
+                question: "What is the chemical symbol for sodium?",
+                options: [
+                    "So",
+                    "Sd",
+                    "Na",
+                    "S"
+                ],
+                correct: 2,
+                explanation: "The chemical symbol for sodium is Na, derived from the Latin word 'natrium'."
+            },
+            {
+                question: "What is the chemical symbol for silver?",
+                options: [
+                    "Si",
+                    "Ag",
+                    "Sv",
+                    "Sr"
+                ],
+                correct: 1,
+                explanation: "The chemical symbol for silver is Ag, derived from the Latin word 'argentum'."
+            },
+            {
+                question: "What is the chemical symbol for lead?",
+                options: [
+                    "Le",
+                    "Ld",
+                    "Pb",
+                    "L"
+                ],
+                correct: 2,
+                explanation: "The chemical symbol for lead is Pb, derived from the Latin word 'plumbum'."
+            },
+            {
+                question: "What is the chemical symbol for mercury?",
+                options: [
+                    "Me",
+                    "Hg",
+                    "Mr",
+                    "Mc"
+                ],
+                correct: 1,
+                explanation: "The chemical symbol for mercury is Hg, derived from the Latin word 'hydrargyrum'."
+            },
+            {
+                question: "Where are metals located on the periodic table?",
+                options: [
+                    "On the right side",
+                    "On the left side and in the center",
+                    "Only at the top",
+                    "Only at the bottom"
+                ],
+                correct: 1,
+                explanation: "Metals are located on the left side and in the center of the periodic table, while non-metals are on the right side."
+            },
+            {
+                question: "What are metalloids?",
+                options: [
+                    "Very small metals",
+                    "Elements with properties of both metals and non-metals",
+                    "Liquid metals",
+                    "Artificial metals"
+                ],
+                correct: 1,
+                explanation: "Metalloids are elements that have properties of both metals and non-metals. They are located between metals and non-metals on the periodic table."
+            },
+            {
+                question: "Which property describes a metal's ability to be hammered into thin sheets?",
+                options: [
+                    "Ductility",
+                    "Malleability", 
+                    "Conductivity",
+                    "Density"
+                ],
+                correct: 1,
+                explanation: "Malleability is the property that allows metals to be bent, stretched, or hammered into thin sheets without breaking."
+            },
+            {
+                question: "What is thermal conductivity?",
+                options: [
+                    "How hot something gets",
+                    "The ability to transfer heat energy",
+                    "The temperature of melting",
+                    "How much heat is stored"
+                ],
+                correct: 1,
+                explanation: "Thermal conductivity is the ability of a material to transfer heat energy through it. Metals are generally good thermal conductors."
+            },
+            {
+                question: "What is electrical conductivity?",
+                options: [
+                    "How much electricity costs",
+                    "The ability to allow electric current to flow through a material",
+                    "The speed of electrons",
+                    "The amount of charge stored"
+                ],
+                correct: 1,
+                explanation: "Electrical conductivity is the ability of a material to allow electric current to flow through it. Metals are good electrical conductors."
+            },
+            {
+                question: "What is an element?",
+                options: [
+                    "A mixture of different atoms",
+                    "A pure substance containing only one type of atom",
+                    "A compound with two atoms",
+                    "Any solid material"
+                ],
+                correct: 1,
+                explanation: "An element is a pure substance that contains only one type of atom and cannot be broken down into simpler substances by chemical means."
+            },
+            {
+                question: "What is a compound?",
+                options: [
+                    "A mixture of elements",
+                    "Two or more different types of atoms chemically joined together",
+                    "A single element",
+                    "A physical mixture"
+                ],
+                correct: 1,
+                explanation: "A compound is a pure substance containing molecules made from two or more different types of atoms that are chemically joined together."
+            },
+            {
+                question: "What is a mixture?",
+                options: [
+                    "Two or more substances chemically combined",
+                    "Two or more substances mixed together but not chemically combined",
+                    "Only one pure substance",
+                    "A single element"
+                ],
+                correct: 1,
+                explanation: "A mixture is made from two or more elements and/or compounds mixed together, but not chemically combined."
+            },
+            {
+                question: "What is a molecule?",
+                options: [
+                    "A single atom",
+                    "A group of atoms joined together",
+                    "A type of element",
+                    "A chemical reaction"
+                ],
+                correct: 1,
+                explanation: "A molecule is a group of atoms joined together. Examples include O₂ (oxygen), H₂O (water), and CO₂ (carbon dioxide)."
+            },
+            {
+                question: "Which of these exists as molecules in nature?",
+                options: [
+                    "Individual iron atoms",
+                    "Oxygen gas (O₂)",
+                    "Individual gold atoms",
+                    "Individual copper atoms"
+                ],
+                correct: 1,
+                explanation: "Oxygen exists as O₂ molecules in nature. Many gases exist as molecules, while most metals exist as individual atoms in their pure form."
+            },
+            {
+                question: "Why is copper used in electrical wires?",
+                options: [
+                    "It's cheap",
+                    "It's a good electrical conductor and malleable",
+                    "It's magnetic",
+                    "It doesn't rust"
+                ],
+                correct: 1,
+                explanation: "Copper is used in electrical wires because it's an excellent electrical conductor and is malleable (can be drawn into wires)."
+            },
+            {
+                question: "Which is an example of a common compound?",
+                options: [
+                    "Iron (Fe)",
+                    "Water (H₂O)",
+                    "Oxygen (O₂)",
+                    "Carbon (C)"
+                ],
+                correct: 1,
+                explanation: "Water (H₂O) is a common compound made of hydrogen and oxygen atoms chemically joined together."
+            },
+            {
+                question: "Where are protons located in an atom?",
+                options: [
+                    "In the electron shells",
+                    "In the nucleus",
+                    "Outside the atom",
+                    "Moving around the nucleus"
+                ],
+                correct: 1,
+                explanation: "Protons are located in the nucleus at the center of the atom, along with neutrons."
+            },
+            {
+                question: "What is the charge of a proton?",
+                options: [
+                    "Negative",
+                    "Positive",
+                    "Neutral",
+                    "Variable"
+                ],
+                correct: 1,
+                explanation: "Protons have a positive charge (+1). This positive charge balances the negative charge of electrons in a neutral atom."
+            },
+            {
+                question: "Where are neutrons located and what is their charge?",
+                options: [
+                    "In electron shells, negative charge",
+                    "In the nucleus, no charge (neutral)",
+                    "Outside the atom, positive charge",
+                    "Moving freely, negative charge"
+                ],
+                correct: 1,
+                explanation: "Neutrons are located in the nucleus along with protons, and they have no electrical charge (they are neutral)."
+            },
+            {
+                question: "Where are electrons located in an atom?",
+                options: [
+                    "In the nucleus",
+                    "In shells around the nucleus",
+                    "Inside protons",
+                    "Inside neutrons"
+                ],
+                correct: 1,
+                explanation: "Electrons are located in shells (energy levels) around the nucleus. They have a negative charge and move around the nucleus."
+            },
+            {
+                question: "What is the electron configuration for carbon (atomic number 6)?",
+                options: [
+                    "2,4",
+                    "6,0",
+                    "2,2,2",
+                    "1,5"
+                ],
+                correct: 0,
+                explanation: "Carbon has 6 electrons. Following the 2,8,8 pattern, the first shell holds 2 electrons and the second shell holds the remaining 4 electrons, giving 2,4."
+            },
+            {
+                question: "What is the maximum number of electrons the first shell can hold?",
+                options: [
+                    "8 electrons",
+                    "2 electrons",
+                    "6 electrons",
+                    "4 electrons"
+                ],
+                correct: 1,
+                explanation: "The first electron shell can hold a maximum of 2 electrons, following the 2,8,8 pattern."
+            }
+        ];
+
+        const chemicalQuestions = [
+            {
+                question: "Which observation indicates a chemical change is taking place?",
+                options: [
+                    "Change in shape only",
+                    "Change in temperature, appearance of new substances, or disappearance of original substances",
+                    "Change in location",
+                    "Change in size only"
+                ],
+                correct: 1,
+                explanation: "Chemical changes can be identified by: change in temperature, the appearance of new substances, or the disappearance of original substances."
+            },
+            {
+                question: "What is an exothermic reaction?",
+                options: [
+                    "A reaction that absorbs heat energy from surroundings",
+                    "A reaction that releases heat energy to the surroundings",
+                    "A reaction with no temperature change",
+                    "A reaction that only happens in cold conditions"
+                ],
+                correct: 1,
+                explanation: "An exothermic reaction releases heat energy to the surroundings, making the surroundings feel warmer. Examples include combustion and respiration."
+            },
+            {
+                question: "What is an endothermic reaction?",
+                options: [
+                    "A reaction that releases heat energy",
+                    "A reaction that absorbs heat energy from the surroundings",
+                    "A reaction that produces light only",
+                    "A reaction that happens very quickly"
+                ],
+                correct: 1,
+                explanation: "An endothermic reaction absorbs heat energy from the surroundings, making the surroundings feel cooler. Photosynthesis is an example."
+            },
+            {
+                question: "Which is an example of an exothermic reaction?",
+                options: [
+                    "Photosynthesis",
+                    "Respiration",
+                    "Melting ice",
+                    "Evaporation"
+                ],
+                correct: 1,
+                explanation: "Respiration is exothermic because it releases energy when glucose and oxygen react to form carbon dioxide and water."
+            },
+            {
+                question: "Which is an example of an endothermic reaction?",
+                options: [
+                    "Burning wood",
+                    "Photosynthesis",
+                    "Respiration",
+                    "Rusting"
+                ],
+                correct: 1,
+                explanation: "Photosynthesis is endothermic because it requires energy input from sunlight to convert carbon dioxide and water into glucose and oxygen."
+            },
+            {
+                question: "What happens during a chemical change?",
+                options: [
+                    "Substances change shape but remain the same",
+                    "Substances react to form new substances with different properties",
+                    "Substances just mix together",
+                    "Nothing really changes"
+                ],
+                correct: 1,
+                explanation: "During a chemical change, substances react together to form new substances with different properties from the original substances."
+            },
+            {
+                question: "How do chemical changes differ from physical changes in terms of particle arrangement?",
+                options: [
+                    "No difference in particles",
+                    "Chemical changes rearrange particles to form new substances, physical changes don't create new substances",
+                    "Physical changes are more complex",
+                    "Chemical changes only affect temperature"
+                ],
+                correct: 1,
+                explanation: "In chemical changes, particles are rearranged to form new substances with different properties. In physical changes, the same substances remain but may change state or position."
+            },
+            {
+                question: "Are chemical changes easily reversible?",
+                options: [
+                    "Yes, always easy to reverse",
+                    "No, they are not easily reversible",
+                    "Sometimes easy to reverse",
+                    "Only with heating"
+                ],
+                correct: 1,
+                explanation: "Chemical changes are not easily reversible because new substances with different properties are formed during the reaction."
+            },
+            {
+                question: "What is photosynthesis?",
+                options: [
+                    "Plants absorbing water only",
+                    "Plants using light energy to convert carbon dioxide and water into glucose and oxygen",
+                    "Plants growing taller",
+                    "Plants changing color with seasons"
+                ],
+                correct: 1,
+                explanation: "Photosynthesis is the process where plants use light energy to convert carbon dioxide and water into glucose and oxygen. Word equation: carbon dioxide + water → glucose + oxygen (in presence of light and chlorophyll)."
+            },
+            {
+                question: "What is cellular respiration?",
+                options: [
+                    "Just breathing air in and out",
+                    "The process where glucose reacts with oxygen to produce carbon dioxide, water and energy",
+                    "Plants making food",
+                    "Animals sleeping"
+                ],
+                correct: 1,
+                explanation: "Cellular respiration is the process where glucose and oxygen react to produce carbon dioxide, water, and energy (ATP) for living things. Word equation: glucose + oxygen → carbon dioxide + water + energy."
+            },
+            {
+                question: "Is photosynthesis endothermic or exothermic?",
+                options: [
+                    "Exothermic - it releases energy",
+                    "Endothermic - it requires energy input from sunlight",
+                    "Neither type of reaction",
+                    "It depends on the plant species"
+                ],
+                correct: 1,
+                explanation: "Photosynthesis is endothermic because it requires energy input from sunlight to convert carbon dioxide and water into glucose and oxygen."
+            },
+            {
+                question: "Is cellular respiration endothermic or exothermic?",
+                options: [
+                    "Endothermic - it absorbs energy",
+                    "Exothermic - it releases energy for the organism to use",
+                    "Neither type of reaction",
+                    "It depends on the organism"
+                ],
+                correct: 1,
+                explanation: "Cellular respiration is exothermic because it releases energy when glucose and oxygen react to form carbon dioxide and water. This energy is used by living organisms."
+            },
+            {
+                question: "In the word equation 'magnesium + hydrochloric acid → magnesium chloride + hydrogen', what are the reactants?",
+                options: [
+                    "Magnesium chloride and hydrogen",
+                    "Magnesium and hydrochloric acid",
+                    "Only magnesium",
+                    "All four substances"
+                ],
+                correct: 1,
+                explanation: "Reactants are the starting substances in a chemical reaction. They appear on the left side of the arrow. In this case: magnesium and hydrochloric acid."
+            },
+            {
+                question: "In the word equation 'magnesium + hydrochloric acid → magnesium chloride + hydrogen', what are the products?",
+                options: [
+                    "Magnesium and hydrochloric acid",
+                    "Magnesium chloride and hydrogen",
+                    "Only hydrogen",
+                    "All four substances"
+                ],
+                correct: 1,
+                explanation: "Products are the new substances formed in a chemical reaction. They appear on the right side of the arrow. In this case: magnesium chloride and hydrogen."
+            },
+            {
+                question: "What does the arrow (→) mean in a word equation?",
+                options: [
+                    "Plus or addition",
+                    "React together to form or produces",
+                    "Minus or subtraction",
+                    "Equals exactly"
+                ],
+                correct: 1,
+                explanation: "The arrow (→) in a word equation means 'react together to form' or 'produces'. It shows the direction from reactants to products."
+            },
+            {
+                question: "What can you observe when magnesium reacts with hydrochloric acid?",
+                options: [
+                    "Nothing visible happens",
+                    "The test tube feels warm, magnesium disappears, and gas bubbles appear",
+                    "The solution turns blue permanently",
+                    "The magnesium gets bigger"
+                ],
+                correct: 1,
+                explanation: "When magnesium reacts with hydrochloric acid, you observe: the test tube feels warm (exothermic), the magnesium disappears, and hydrogen gas bubbles appear."
+            },
+            {
+                question: "What practical observation shows that a gas has been produced in a chemical reaction?",
+                options: [
+                    "The solution changes color only",
+                    "Bubbles appear or fizzing occurs",
+                    "The temperature drops significantly",
+                    "The solid completely disappears"
+                ],
+                correct: 1,
+                explanation: "You can tell a gas has been produced in a reaction when bubbles appear or fizzing occurs, indicating gas formation."
+            },
+            {
+                question: "When conducting practical investigations of chemical changes, what should you do?",
+                options: [
+                    "Just watch without recording",
+                    "Make detailed observations and record all changes that occur",
+                    "Guess what will happen",
+                    "Use only textbooks for information"
+                ],
+                correct: 1,
+                explanation: "Practical investigations of chemical changes require making detailed observations and carefully recording all the changes that occur during the reaction."
+            },
+            {
+                question: "What type of change occurs when a new substance with different properties is formed?",
+                options: [
+                    "Physical change only",
+                    "Chemical change",
+                    "No change occurs",
+                    "Temperature change only"
+                ],
+                correct: 1,
+                explanation: "A chemical change occurs when new substances with different properties are formed from the original substances."
+            },
+            {
+                question: "Which observation indicates that the disappearance of an original substance has occurred?",
+                options: [
+                    "The substance changes color but remains the same",
+                    "A solid reactant completely dissolves and cannot be recovered by physical means",
+                    "The substance gets warmer",
+                    "The substance changes shape"
+                ],
+                correct: 1,
+                explanation: "When an original substance disappears in a chemical reaction, it has been chemically changed into new products and cannot be recovered by simple physical separation."
+            },
+            {
+                question: "Why does the test tube feel warm when magnesium reacts with hydrochloric acid?",
+                options: [
+                    "The acid is naturally hot",
+                    "The reaction is exothermic and releases heat energy",
+                    "The magnesium is cold initially",
+                    "Heat is absorbed from the surroundings"
+                ],
+                correct: 1,
+                explanation: "The test tube feels warm because the reaction between magnesium and hydrochloric acid is exothermic - it releases heat energy to the surroundings."
+            },
+            {
+                question: "What happens during combustion (burning)?",
+                options: [
+                    "Substances get hot but don't change chemically",
+                    "Substances react with oxygen to form new products and release energy (exothermic)",
+                    "Substances just melt physically",
+                    "Substances absorb energy from surroundings"
+                ],
+                correct: 1,
+                explanation: "During combustion, substances react with oxygen to form new products (like carbon dioxide and water) and release energy as heat and light, making it an exothermic reaction."
+            },
+            {
+                question: "How are photosynthesis and respiration related?",
+                options: [
+                    "They are completely unrelated processes",
+                    "They are opposite processes - photosynthesis produces what respiration uses, and vice versa",
+                    "They only happen in plants",
+                    "They only happen in animals"
+                ],
+                correct: 1,
+                explanation: "Photosynthesis and respiration are complementary processes. Photosynthesis produces glucose and oxygen (which respiration uses), while respiration produces carbon dioxide and water (which photosynthesis uses)."
+            },
+            {
+                question: "What practical observation shows a change in temperature during a chemical reaction?",
+                options: [
+                    "The color changes",
+                    "The container feels warmer or cooler to touch",
+                    "Bubbles appear",
+                    "A solid forms"
+                ],
+                correct: 1,
+                explanation: "A change in temperature can be observed by feeling if the reaction container becomes warmer (exothermic) or cooler (endothermic) during the chemical reaction."
+            },
+            {
+                question: "What practical observation shows the appearance of a new substance?",
+                options: [
+                    "The mixture gets warmer",
+                    "A precipitate forms, color changes, or gas bubbles appear",
+                    "The volume decreases",
+                    "The mixture becomes lighter"
+                ],
+                correct: 1,
+                explanation: "The appearance of new substances can be observed through the formation of precipitates, color changes, gas production (bubbles), or other visible changes in properties."
+            },
+            {
+                question: "In practical investigations, what indicates that a chemical change has occurred?",
+                options: [
+                    "Only a change in shape",
+                    "Evidence of new substances forming, temperature change, or original substances disappearing",
+                    "Only a change in volume",
+                    "Only mixing of substances"
+                ],
+                correct: 1,
+                explanation: "Chemical changes in practical investigations are indicated by evidence of new substance formation, temperature changes, or the disappearance of original substances."
+            },
+            {
+                question: "What should you record when observing the magnesium and acid reaction?",
+                options: [
+                    "Only the final result",
+                    "Temperature change, gas production, disappearance of magnesium, and any other observable changes",
+                    "Only the color",
+                    "Only the time taken"
+                ],
+                correct: 1,
+                explanation: "When observing chemical reactions, you should record all observable changes including temperature changes, gas production, disappearance of reactants, and formation of products."
+            },
+            {
+                question: "Why do living things need both photosynthesis and respiration?",
+                options: [
+                    "They don't need both processes",
+                    "Photosynthesis makes food (glucose) and respiration releases energy from that food",
+                    "They are exactly the same process",
+                    "Only plants need photosynthesis"
+                ],
+                correct: 1,
+                explanation: "Living things need both because photosynthesis produces glucose (food), and respiration breaks down glucose to release energy for life processes. Plants do both; animals depend on plants for glucose and perform respiration."
+            },
+            {
+                question: "What state of matter are the gas bubbles formed when magnesium reacts with acid?",
+                options: [
+                    "Solid particles",
+                    "Gas (hydrogen gas)",
+                    "Liquid droplets",
+                    "Plasma state"
+                ],
+                correct: 1,
+                explanation: "The bubbles formed when magnesium reacts with hydrochloric acid are hydrogen gas - a gaseous product of the chemical reaction."
+            },
+            {
+                question: "When writing word equations, which side shows the reactants?",
+                options: [
+                    "Right side of the arrow",
+                    "Left side of the arrow",
+                    "Both sides equally",
+                    "Above the arrow only"
+                ],
+                correct: 1,
+                explanation: "In word equations, the reactants (starting substances) are written on the left side of the arrow, and products are on the right side."
+            }
+        ];
+
+        let currentQuestionIndex = {matter: 0, chemical: 0};
+        let scores = {matter: 0, chemical: 0};
+        let answered = {matter: new Set(), chemical: new Set()};
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            if (tabName === 'matter' && document.getElementById('matter-questions').children.length === 0) {
+                loadQuestions('matter', matterQuestions);
+            } else if (tabName === 'chemical' && document.getElementById('chemical-questions').children.length === 0) {
+                loadQuestions('chemical', chemicalQuestions);
+            }
+        }
+
+        function loadQuestions(subject, questions) {
+            const container = document.getElementById(`${subject}-questions`);
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionCard = createQuestionCard(q, index, subject);
+                container.appendChild(questionCard);
+            });
+            
+            updateProgress(subject);
+        }
+
+        function createQuestionCard(questionData, index, subject) {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="question-number">Question ${index + 1}</div>
+                <div class="question-text">${questionData.question}</div>
+                <div class="answer-options">
+                    ${questionData.options.map((option, i) => 
+                        `<div class="answer-option" onclick="selectAnswer(${index}, ${i}, '${subject}')">${option}</div>`
+                    ).join('')}
+                </div>
+                <button class="check-answer-btn" onclick="checkAnswer(${index}, '${subject}')" disabled>Check Answer</button>
+                <button class="next-btn" onclick="nextQuestion('${subject}')">Next Question</button>
+                <div class="explanation">
+                    <h4>Explanation:</h4>
+                    <p>${questionData.explanation}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        function selectAnswer(questionIndex, optionIndex, subject) {
+            const card = document.querySelectorAll(`#${subject}-questions .question-card`)[questionIndex];
+            const options = card.querySelectorAll('.answer-option');
+            const checkBtn = card.querySelector('.check-answer-btn');
+            
+            options.forEach(option => option.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            card.dataset.selectedAnswer = optionIndex;
+            checkBtn.disabled = false;
+        }
+
+        function checkAnswer(questionIndex, subject) {
+            const questions = subject === 'matter' ? matterQuestions : chemicalQuestions;
+            const card = document.querySelectorAll(`#${subject}-questions .question-card`)[questionIndex];
+            const selectedAnswer = parseInt(card.dataset.selectedAnswer);
+            const correctAnswer = questions[questionIndex].correct;
+            const options = card.querySelectorAll('.answer-option');
+            const checkBtn = card.querySelector('.check-answer-btn');
+            const nextBtn = card.querySelector('.next-btn');
+            const explanation = card.querySelector('.explanation');
+            
+            options.forEach(option => option.style.pointerEvents = 'none');
+            
+            options.forEach((option, index) => {
+                if (index === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer && index !== correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+                option.classList.remove('selected');
+            });
+            
+            if (!answered[subject].has(questionIndex)) {
+                if (selectedAnswer === correctAnswer) {
+                    scores[subject]++;
+                    updateScore(subject);
+                }
+                answered[subject].add(questionIndex);
+                updateProgress(subject);
+            }
+            
+            explanation.classList.add('show');
+            checkBtn.style.display = 'none';
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion(subject) {
+            const questions = subject === 'matter' ? matterQuestions : chemicalQuestions;
+            const nextIndex = currentQuestionIndex[subject] + 1;
+            
+            if (nextIndex < questions.length) {
+                currentQuestionIndex[subject] = nextIndex;
+                const nextCard = document.querySelectorAll(`#${subject}-questions .question-card`)[nextIndex];
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                showCompletionMessage(subject);
+            }
+        }
+
+        function showCompletionMessage(subject) {
+            const questions = subject === 'matter' ? matterQuestions : chemicalQuestions;
+            const percentage = Math.round((scores[subject] / questions.length) * 100);
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = `🎉 Excellent work! You scored ${scores[subject]}/${questions.length} (${percentage}%)`;
+            } else if (percentage >= 70) {
+                message = `👍 Good job! You scored ${scores[subject]}/${questions.length} (${percentage}%)`;
+            } else if (percentage >= 50) {
+                message = `📚 Keep studying! You scored ${scores[subject]}/${questions.length} (${percentage}%)`;
+            } else {
+                message = `💪 Don't give up! You scored ${scores[subject]}/${questions.length} (${percentage}%). Review the material and try again!`;
+            }
+            
+            const container = document.getElementById(`${subject}-questions`);
+            const completionDiv = document.createElement('div');
+            completionDiv.className = 'question-card';
+            completionDiv.style.textAlign = 'center';
+            completionDiv.style.fontSize = '1.2rem';
+            completionDiv.innerHTML = `
+                <h3>Quiz Complete!</h3>
+                <p>${message}</p>
+                <button class="check-answer-btn" onclick="resetQuiz('${subject}')" style="display: inline-block; margin-top: 15px;">Try Again</button>
+            `;
+            container.appendChild(completionDiv);
+            completionDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function updateScore(subject) {
+            document.getElementById(`${subject}-score`).textContent = scores[subject];
+        }
+
+        function updateProgress(subject) {
+            const questions = subject === 'matter' ? matterQuestions : chemicalQuestions;
+            const progressFill = document.getElementById(`${subject}-progress`);
+            const percentage = (answered[subject].size / questions.length) * 100;
+            progressFill.style.width = percentage + '%';
+        }
+
+        function resetQuiz(subject) {
+            scores[subject] = 0;
+            answered[subject].clear();
+            currentQuestionIndex[subject] = 0;
+            
+            updateScore(subject);
+            updateProgress(subject);
+            
+            const questions = subject === 'matter' ? matterQuestions : chemicalQuestions;
+            loadQuestions(subject, questions);
+            
+            document.getElementById(`${subject}-questions`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && 
+                !document.mozFullScreenElement && !document.msFullscreenElement) {
+                const elem = document.documentElement;
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.mozRequestFullScreen) {
+                    elem.mozRequestFullScreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        function updateFullscreenButton() {
+            const btn = document.getElementById('fullscreen-btn');
+            
+            if (document.fullscreenElement || document.webkitFullscreenElement || 
+                document.mozFullScreenElement || document.msFullscreenElement) {
+                btn.classList.add('active');
+                btn.innerHTML = `<span id="fullscreen-icon">⛶</span> Exit Fullscreen`;
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = `<span id="fullscreen-icon">⛶</span> Fullscreen`;
+            }
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            const isDarkMode = body.classList.toggle('dark-mode');
+            
+            localStorage.setItem('darkMode', isDarkMode);
+            updateDarkModeButton(isDarkMode);
+        }
+
+        function updateDarkModeButton(isDarkMode) {
+            const btn = document.getElementById('darkmode-btn');
+            
+            if (isDarkMode) {
+                btn.classList.add('active');
+                btn.innerHTML = `<span id="darkmode-icon">☀️</span> Light Mode`;
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = `<span id="darkmode-icon">🌙</span> Dark Mode`;
+            }
+        }
+
+        window.onload = function() {
+            loadQuestions('matter', matterQuestions);
+            
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+                updateDarkModeButton(true);
+            }
+            
+            document.addEventListener('fullscreenchange', updateFullscreenButton);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+            document.addEventListener('mozfullscreenchange', updateFullscreenButton);
+            document.addEventListener('MSFullscreenChange', updateFullscreenButton);
+        };
+    </script>
+</body>
+</html>
